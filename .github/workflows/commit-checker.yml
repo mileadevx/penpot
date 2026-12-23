@@ -21,7 +21,7 @@ jobs:
   check-commit-message:
     if: ${{ !github.event.pull_request.draft }}
     name: Check Commit Message
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Check Commit Type
         uses: gsactions/commit-message-checker@16fa2d5de096ae0d35626443bcd24f1e756cafee # v2.0.0
@@ -50,7 +50,7 @@ jobs:
   check-commit-guidelines:
     if: ${{ !github.event.pull_request.draft }}
     name: Check Commit Guidelines
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       # On PR events check out the base ref, so the script below is
       # always the trusted version: PR commits are only read, never
