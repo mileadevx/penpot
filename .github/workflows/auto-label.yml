@@ -21,7 +21,7 @@ jobs:
       && !(github.event_name == 'pull_request_target'
            && github.event.pull_request.user.login == 'penpot-renovate[bot]'
            && github.event.pull_request.head.ref == 'renovate-github-actions')
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     steps:
       - name: Generate GitHub App token
         id: triage-app-token

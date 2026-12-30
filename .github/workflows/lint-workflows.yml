@@ -41,7 +41,7 @@ jobs:
     name: Lint workflows
     if: ${{ !github.event.pull_request.draft }}
     # PR code is untrusted: never run this on the self-hosted runners.
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 10
     permissions:
       contents: read

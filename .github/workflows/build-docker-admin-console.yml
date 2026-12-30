@@ -43,7 +43,7 @@ permissions: {}
 
 jobs:
   build-nitrate-docker:
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     env:
       GH_TOKEN: ${{ secrets.ORG_WORKFLOW_TOKEN }}
       REPO: penpot/penpot-nitrate

@@ -70,7 +70,7 @@ jobs:
   notify:
     name: Notifications
     permissions: {}
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     needs:
       - build-docker
       - build-docker-admin-console
